@@ -1,14 +1,155 @@
-import React from 'react';
-import { Outlet } from 'react-router';
+import React, { useEffect, useState } from "react";
+import { Outlet, useNavigate } from "react-router";
+import NavBar from "../Components/NavBar";
+import Footer from "../Components/Footer";
+import { createContext } from "react";
+import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
+import { auth } from "../../firebase.config";
+import Swal from "sweetalert2";
 
+export const valueContext = createContext();
 const MainLayout = () => {
-    return (
-        <div>
-            <div>
-                <Outlet></Outlet>
-            </div>
+    const navigate = useNavigate();
+
+
+// for signup ......................................
+
+  const handleSignUp = (email,password,name,photo) => {
+       createUserWithEmailAndPassword(auth,email,password)
+        .then((userCredential) => {
+            const user = userCredential.user;
+            handleProfile({
+                displayName: name,
+                 photoURL: photo
+            })
+           Swal.fire({
+            title: 'Success!',
+            text: 'You have completed register successfully.',
+            icon: 'success',
+            confirmButtonText: 'OK'
+          });
+          navigate("/")
+          })
+          .catch((error) => {
+            const errorCode = error.code;
+            const errorMessage = error.message;
+            alert(errorMessage);
+            console.log(errorCode);
+          });
+  };
+
+// for login .........................................
+  const handleLogin = (email,password) => {
+     signInWithEmailAndPassword(auth, email, password)
+     .then((userCredential) => {
+       const user = userCredential.user;
+       Swal.fire({
+                   title: 'Success!',
+                   text: 'You have completed Log in successfully.',
+                   icon: 'success',
+                   confirmButtonText: 'OK'
+                 });
+        navigate("/")         
+     })
+     .catch((error) => {
+       const errorCode = error.code;
+       const errorMessage = error.message;
+       alert(errorMessage);
+       console.log(errorCode);
+     });
+  };
+
+//   for google .......................................
+
+  const googleLogin =() => {
+    const provider = new GoogleAuthProvider
+      signInWithPopup(auth,provider)
+   .then(user => {
+    Swal.fire({
+                       title: 'Success!',
+                       text: 'You have completed Google Login successfully.',
+                       icon: 'success',
+                       confirmButtonText: 'OK'
+                     });
+    navigate("/")                 
+  })
+  .catch(error => {
+      alert(error);
+  })
+  }
+
+// for save user state ..........................................
+
+const [userN,setUserN] = useState(null);
+
+useEffect(()=>{
+        onAuthStateChanged(auth, (currentUser) => {
+            setUserN(currentUser)
+            // console.log(currentUser);
+            // if (currentUser) {
+            //   // User is signed in, see docs for a list of available properties
+            //   // https://firebase.google.com/docs/reference/js/auth.user
+            //   const uid = currentUser.uid;
+            //   // ...
+            // } else {
+            //   // User is signed out
+            //   // ...
+            // }
+          });
+    },[])
+
+console.log(userN);
+
+
+// for profile update ........................................
+ 
+const handleProfile = (profileData) => {
+        updateProfile(auth.currentUser,profileData ).then(() => {
+          }).catch((error) => {
+            console.log(error);
+          });
+          
+    }
+// for Logout .......................................................
+//   for logout ....................................................
+
+const handleLogout = () => {
+    signOut(auth).then(() => {
+        Swal.fire({
+                                       title: 'warning!',
+                                       text: 'You have completed Log out successfully.',
+                                       icon: 'warning',
+                                       confirmButtonText: 'OK'
+                                     });
+      }).catch((error) => {
+        console.log(error);
+      });
+      navigate("/")  
+ }
+
+  const contextValues = {
+     googleLogin,
+     handleLogin,
+     handleSignUp,
+     handleLogout,
+     userN
+  }
+
+  return (
+    <div>
+      <valueContext.Provider value={contextValues}>
+        <div className="fixed left-0 right-0 z-20">
+          <NavBar></NavBar>
         </div>
-    );
+        <div className="min-h-[calc(100vh-240px)]  pt-[70px] ">
+          <Outlet></Outlet>
+        </div>
+        <div>
+          <Footer></Footer>
+        </div>
+      </valueContext.Provider>
+    </div>
+  );
 };
 
 export default MainLayout;
