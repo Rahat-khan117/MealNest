@@ -72,7 +72,27 @@ const MainLayout = () => {
                        icon: 'success',
                        confirmButtonText: 'OK'
                      });
-    navigate("/")                 
+    navigate("/") 
+
+
+    const user_name = user.user.displayName ;
+    const email = user.user.email ;
+    const Image_url = user.user.photoURL;
+
+    const newUsers = {user_name ,email,Image_url}
+    
+    // user post
+
+    fetch('http://localhost:3000/users',{
+            method:'POST',
+            headers:{
+                'content-type':'application/json'
+            },
+            body:JSON.stringify(newUsers)
+        })
+        .then(res => res.json())
+        .then(data => {
+        })
   })
   .catch(error => {
       alert(error);

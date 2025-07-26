@@ -8,10 +8,14 @@ const SignUp = () => {
 
     const handleSubmit = (e)=> {
         e.preventDefault()
+        const form = e.target;
+        const formData = new FormData(form);
+        const {password, ...userProfile } = Object.fromEntries(formData.entries());
+        console.log(userProfile);
         const name = e.target.user_name.value
         const photo = e.target.image_url.value
         const email = e.target.email.value
-        const password = e.target.password.value
+        
 
        if (!/^.{6,}$/.test(password)) {
           return alert("password Should be at least 6 character")
@@ -28,7 +32,20 @@ const SignUp = () => {
        if(!photo) {
         return alert("please enter your photo Url")
       }
-        handleSignUp(email,password,name,photo)
+        handleSignUp(email,password,name,photo);
+
+        // posting to the server
+
+        fetch('http://localhost:3000/users',{
+            method:'POST',
+            headers:{
+                'content-type':'application/json'
+            },
+            body:JSON.stringify(userProfile)
+        })
+        .then(res => res.json())
+        .then(data => {
+        })
     }
     
     return (
@@ -71,7 +88,7 @@ const SignUp = () => {
             </label>
             <input
               type="text"
-              name="user name"
+              name="user_name"
               id="user_name"
               placeholder="User name"
               className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800"
@@ -113,7 +130,7 @@ const SignUp = () => {
             </div>
             <input
               type="text"
-              name="Image URL"
+              name="Image_url"
               id="image_url"
               placeholder="image URL"
               className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800"
