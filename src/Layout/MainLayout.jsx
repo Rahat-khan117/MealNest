@@ -7,6 +7,7 @@ import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged,
 import { auth } from "../../firebase.config";
 import Swal from "sweetalert2";
 import Menu from "../Components/Menu";
+import Dropdown from "../Components/Dropdown";
 
 export const valueContext = createContext();
 const MainLayout = () => {
@@ -159,19 +160,29 @@ const handleLogout = () => {
 
   // for menu 
 
-  const [menu ,setMenu] = useState(false)
+  const [menu ,setMenu] = useState(false);
       const handleMenu = () => { 
         setMenu(!menu)
-      }
+      };
+
+// for dashboard
+ 
+  const [dashboard,setDashboard] = useState(false);
+     const handleDash = () => {
+         setDashboard(!dashboard)
+     };
 
   return (
     <div>
       <valueContext.Provider value={contextValues}>
         <div className="fixed left-0 right-0 z-20">
-          <NavBar handleMenu ={handleMenu}></NavBar>
+          <NavBar handleMenu ={handleMenu} handleDash={handleDash}></NavBar>
         </div>
         <div className={ menu ? "fixed top-[70px] right-0 z-20" : "hidden"}>
                <Menu></Menu>
+        </div>
+        <div className={ dashboard ?'fixed top-[70px] right-0 z-30' :'hidden' }>
+          <Dropdown  ></Dropdown>
         </div>
         <div className="min-h-[calc(100vh-240px)]  pt-[70px] ">
           <Outlet></Outlet>

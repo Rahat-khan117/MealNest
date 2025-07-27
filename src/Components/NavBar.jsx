@@ -2,7 +2,7 @@ import React, { useContext } from "react";
 import { NavLink, useNavigate } from "react-router";
 import { valueContext } from "../Layout/MainLayout";
 
-const NavBar = ({handleMenu}) => {
+const NavBar = ({handleMenu,handleDash}) => {
     const {userN , handleLogout} = useContext(valueContext);
   const navigate = useNavigate();
   return (
@@ -38,7 +38,7 @@ const NavBar = ({handleMenu}) => {
                 {
                     userN ? 
                     <div className="flex gap-4 items-center">
-                        <img className="h-[50px] w-[50px] rounded-full lg:block hidden" src={userN.photoURL}/>
+                        <img onClick={()=>handleDash()} className="h-[50px] w-[50px] rounded-full " src={userN.photoURL}/>
                         <button onClick={handleLogout} className="btn bg-black rounded-xl text-white lg:block hidden">Logout</button>
                     </div>
                     :<button onClick={()=> navigate('/login')} className="btn bg-black rounded-xl text-white lg:block hidden">Join Us</button>
