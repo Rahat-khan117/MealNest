@@ -1,7 +1,9 @@
 import React, { useContext } from 'react';
 import { valueContext } from '../Layout/MainLayout';
+import { useNavigate } from 'react-router';
 
 const Dropdown = () => {
+    const navigate = useNavigate();
     const {userN} = useContext(valueContext);
     return (
         <div className={`h-[180px] w-[190px] bg-white flex flex-col items-center gap-4`}>
@@ -9,7 +11,7 @@ const Dropdown = () => {
                 <img className='h-[50px] w-[50px] rounded-full' src={userN ? userN.photoURL : ''}/>
                 <p className='text-xl font-semibold'>{userN ? userN.displayName : ''}</p>
             </div>
-            <div className='flex gap-1 items-center cursor-pointer'>
+            <div onClick={()=>navigate(`/dashboard/${userN.email}`)} className='flex gap-1 items-center cursor-pointer'>
                <i className="fa-solid fa-calendar-week text-green-400"></i>
                <p className='text-green-500 text-xl font-bold'>Dashboard</p>
             </div>

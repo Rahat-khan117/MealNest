@@ -11,6 +11,17 @@ const SignUp = () => {
         const form = e.target;
         const formData = new FormData(form);
         const {password, ...userProfile } = Object.fromEntries(formData.entries());
+        
+       if( userProfile.email === 'rahatkhan@gmail.com') {
+            userProfile.admin = true;
+            userProfile.badge = 'Platinum';
+       } else { 
+        userProfile.admin = false ;
+        userProfile.badge = 'Bronze';
+
+       };
+
+
         console.log(userProfile);
         const name = e.target.user_name.value
         const photo = e.target.image_url.value
@@ -44,8 +55,7 @@ const SignUp = () => {
             body:JSON.stringify(userProfile)
         })
         .then(res => res.json())
-        .then(data => {
-        })
+        
     }
     
     return (

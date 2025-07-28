@@ -80,7 +80,9 @@ const MainLayout = () => {
     const email = user.user.email ;
     const Image_url = user.user.photoURL;
 
-    const newUsers = {user_name ,email,Image_url}
+    const newUsers = {user_name ,email,Image_url};
+    newUsers.admin = false ;
+    newUsers.badge = 'Bronze';
     
     // user post
 
@@ -92,8 +94,7 @@ const MainLayout = () => {
             body:JSON.stringify(newUsers)
         })
         .then(res => res.json())
-        .then(data => {
-        })
+        
   })
   .catch(error => {
       alert(error);
@@ -133,7 +134,7 @@ const handleProfile = (profileData) => {
           
     }
 // for Logout .......................................................
-//   for logout ....................................................
+
 
 const handleLogout = () => {
     signOut(auth).then(() => {
@@ -171,6 +172,7 @@ const handleLogout = () => {
      const handleDash = () => {
          setDashboard(!dashboard)
      };
+
 
   return (
     <div>

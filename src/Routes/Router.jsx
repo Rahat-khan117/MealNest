@@ -5,6 +5,7 @@ import Login from "../Pages/Login";
 import SignUp from "../Pages/SignUp";
 import Meals from "../Pages/Meals";
 import UpMeals from "../Pages/UpMeals";
+import Dashboard from "../Pages/Dashboard";
 
 export const router = createBrowserRouter([
     {
@@ -30,6 +31,11 @@ export const router = createBrowserRouter([
             {
                 path:'/upMeals',
                 element:<UpMeals></UpMeals>
+            },
+            {
+                path:'/dashboard/:email',
+                element:<Dashboard></Dashboard>,
+                loader:()=> fetch('http://localhost:3000/users')
             }
             
         ]
