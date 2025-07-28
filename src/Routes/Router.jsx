@@ -35,7 +35,7 @@ export const router = createBrowserRouter([
             {
                 path:'/dashboard/:email',
                 element:<Dashboard></Dashboard>,
-                loader:()=> fetch('http://localhost:3000/users')
+                loader:()=> fetch('http://localhost:3000/meals')
             }
             
         ]

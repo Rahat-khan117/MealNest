@@ -1,8 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import Swal from "sweetalert2";
+import AddMeal from "../Components/AddMeal";
+import MealsTable from "../Components/MealsTable";
+import { useLoaderData } from "react-router";
 
 const Dashboard = () => {
+    const meals = useLoaderData();
   const [users, setUsers] = useState([]);
   const [filteredUsers, setFilteredUsers] = useState([]);
   const [query, setQuery] = useState("");
@@ -209,6 +213,20 @@ const Dashboard = () => {
           </tbody>
         </table>
       </div>
+
+      {/* Add meal part */}
+      
+      <div className={admin ? "" : "hidden"}>
+        <AddMeal></AddMeal>
+      </div>
+
+      {/* All Meals Table */}
+
+      <div className={`pt-14 ${admin ? '':'hidden' }`}>
+        <p className="text-3xl font-bold">All Meals</p>
+        <MealsTable meals={meals}></MealsTable>
+      </div>
+
     </div>
   );
 };
