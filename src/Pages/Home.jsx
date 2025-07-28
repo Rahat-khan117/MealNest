@@ -1,6 +1,62 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import MealCard from "../Components/MealCard";
+import { useLoaderData } from "react-router";
+import AllCard from "../Components/AllCard";
+import BreakFastCart from "../Components/BreakFastCart";
+import LunchCard from "../Components/LunchCard";
+import DinnerCard from "../Components/DinnerCard";
 
 const Home = () => {
+
+const meals = useLoaderData();
+
+// code for tab
+
+const[all,setAll] = useState(true);
+const [breakfast,setBreakfast] = useState(false);
+const[lunch,setLunch] = useState(false);
+const[dinner,setDinner] = useState(false);
+
+
+useEffect(() => {
+    if (all) {
+      setBreakfast(false);
+      setLunch(false);
+      setDinner(false);
+    }
+  }, [all]);
+
+useEffect(() => {
+    if (breakfast) {
+      setAll(false);
+      setLunch(false);
+      setDinner(false);
+    }
+  }, [breakfast]);
+
+  useEffect(() => {
+    if (lunch) {
+      setBreakfast(false);
+      setAll(false);
+      setDinner(false);
+    }
+  }, [lunch]);
+
+  useEffect(() => {
+    if (dinner) {
+      setBreakfast(false);
+      setLunch(false);
+      setAll(false);
+    }
+  }, [dinner]);
+
+
+
+
+console.log(meals);
+
+
+  
   return (
     <div>
       {/* carousel part */}
@@ -158,6 +214,54 @@ const Home = () => {
           </div>
         </div>
       </div>
+     
+     {/* tab system part */}
+
+     <div className="mt-10 ">
+      <div className="bg-[#fdddbd] h-[60px] w-full flex pt-3">
+        <div onClick={()=>setAll(true)} className={`w-[25%] rounded-tl-4xl rounded-tr-4xl  cursor-pointer ${all ? 'bg-white ': '' }`}>
+          <p className="sm:text-xl text-[13px] text-center mt-3 font-bold text-[#000000a8]">All Meals</p>
+        </div>
+        <p className="self-center text-4xl text-[#feb968]">|</p>
+        <div onClick={()=>setBreakfast(true)} className={`w-[25%] rounded-tl-4xl rounded-tr-4xl  cursor-pointer ${breakfast ? 'bg-white ': '' }`}>
+          <p className="sm:text-xl text-[13px] text-center mt-3 font-bold text-[#000000a8]">Breakfast</p>
+        </div>
+        <p className="self-center text-4xl text-[#feb968]">|</p>
+        <div onClick={()=>setLunch(true)} className={`w-[25%] rounded-tl-4xl rounded-tr-4xl  cursor-pointer ${lunch ? 'bg-white ': '' }`}>
+          <p className="sm:text-xl text-[13px] text-center mt-3 font-bold text-[#000000a8]">Lunch</p>
+        </div>
+        <p className="self-center text-4xl text-[#feb968]">|</p>
+        <div onClick={()=>setDinner(true)} className={`w-[25%] rounded-tl-4xl rounded-tr-4xl  cursor-pointer ${dinner ? 'bg-white ': '' }`}>
+          <p className="sm:text-xl text-[13px] text-center mt-3 font-bold text-[#000000a8]">Dinner</p>
+        </div>
+     </div>
+     </div>
+
+     {/* main tab box */}
+
+     
+      <div className={`bg-white pt-14 pb-14 ${all ? '' : 'hidden'}`}>
+        { all ? <AllCard meals={meals}></AllCard> : null }
+      </div>
+     
+      <div className={`bg-white pt-14 pb-14 ${breakfast ? '' : 'hidden'}`}>
+        {breakfast ? <BreakFastCart meals={meals}></BreakFastCart> : null}
+      </div>
+
+      <div className={`bg-white pt-14 pb-14 ${lunch ? '' : 'hidden'}`}>
+        {lunch ? <LunchCard meals={meals}></LunchCard> : null}
+      </div>
+
+      <div className={`bg-white pt-14 pb-14 ${dinner ? '' : 'hidden'}`}>
+        {dinner ? <DinnerCard meals={meals}></DinnerCard> : null}
+      </div>
+
+
+
+
+     
+
+
     </div>
   );
 };
