@@ -1,0 +1,47 @@
+[
+    {
+    "_id": "68871b8ed825d2850739d861",
+    "meal_title": "Khichuri with Dim Bhaji",
+    "meal_category": "Breakfast",
+    "description": "Soft, mildly spiced rice-lentil mix served with fried eggs.",
+    "ingredients": "Rice, lentils, egg, onion, turmeric, green chili",
+    "price": "60 Tk",
+    "photo_url": "https://i.ibb.co/HDmWN32t/Khichuri-with-Dim-Bhaji.jpg",
+    "user_name": "Khan md",
+    "email_address": "rahatkhan@gmail.com",
+    "time": "7/28/2025, 12:41:18 PM",
+    "ratings": 0,
+    "likes": 0,
+    "reviews": 0
+  },
+  {
+    "_id": "68871c80d825d2850739d863",
+    "meal_title": "Morog Pulao",
+    "meal_category": "Dinner",
+    "description": "Flavored rice cooked with tender chicken and light spices.",
+    "ingredients": "Chicken, rice, milk, cinnamon, raisins, ghee",
+    "price": "210 Tk",
+    "photo_url": "https://i.ibb.co/SDp23s72/Morog-Pulao.jpg",
+    "user_name": "Khan md",
+    "email_address": "rahatkhan@gmail.com",
+    "time": "7/28/2025, 12:45:20 PM",
+    "ratings": 0,
+    "likes": 0,
+    "reviews": 0
+  },
+  {
+    "_id": "68871906d825d2850739d85d",
+    "meal_title": "Kacchi Biryani",
+    "meal_category": "Dinner",
+    "description": "Marinated mutton layered with fragrant rice and slow-cooked.",
+    "ingredients": "Mutton, basmati rice, yogurt, saffron, ghee, potatoes",
+    "price": "160 Tk",
+    "photo_url": "https://i.ibb.co/XxmDb7QV/Kacchi-Biryani.jpg",
+    "user_name": "Khan md",
+    "email_address": "rahatkhan@gmail.com",
+    "time": "7/28/2025, 12:30:30 PM",
+    "ratings": 0,
+    "likes": 0,
+    "reviews": 0
+  }
+]

@@ -6,39 +6,56 @@ import SignUp from "../Pages/SignUp";
 import Meals from "../Pages/Meals";
 import UpMeals from "../Pages/UpMeals";
 import Dashboard from "../Pages/Dashboard";
+import MealDetails from "../Pages/MealDetails";
 
 export const router = createBrowserRouter([
-    {
-        path:'/',
-        element:<MainLayout></MainLayout>,
-        children:[
-            {
-                path:'/',
-                element:<Home></Home>,
-                loader:()=> fetch('http://localhost:3000/meals')
-            },
-            {
-                path:'/login',
-                element:<Login></Login>
-            },
-            {
-               path:'/signup',
-               element:<SignUp></SignUp>
-            },
-            {
-                path:'/meals',
-                element:<Meals></Meals>
-            },
-            {
-                path:'/upMeals',
-                element:<UpMeals></UpMeals>
-            },
-            {
-                path:'/dashboard/:email',
-                element:<Dashboard></Dashboard>,
-                loader:()=> fetch('http://localhost:3000/meals')
-            }
-            
-        ]
-    }
-])
+  {
+    path: "/",
+    element: <MainLayout></MainLayout>,
+    children: [
+      {
+        path: "/",
+        element: <Home></Home>,
+
+        loader: async () => {
+          const [mealsRes, speRes] = await Promise.all([
+            fetch("http://localhost:3000/meals"),
+            fetch("../special.json"),
+          ]);
+
+          const meals = await mealsRes.json();
+          const spMeals = await speRes.json();
+
+          return { meals, spMeals };
+        },
+      },
+      {
+        path: "/login",
+        element: <Login></Login>,
+      },
+      {
+        path: "/signup",
+        element: <SignUp></SignUp>,
+      },
+      {
+        path: "/meals",
+        element: <Meals></Meals>,
+      },
+      {
+        path: "/upMeals",
+        element: <UpMeals></UpMeals>,
+      },
+      {
+        path: "/dashboard/:email",
+        element: <Dashboard></Dashboard>,
+        loader: () => fetch("http://localhost:3000/meals"),
+      },
+      {
+        path:"/mealDetails/:id",
+        element:<MealDetails></MealDetails>,
+        loader: () => fetch("http://localhost:3000/meals")
+
+      }
+    ],
+  },
+]);

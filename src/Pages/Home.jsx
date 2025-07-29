@@ -7,18 +7,16 @@ import LunchCard from "../Components/LunchCard";
 import DinnerCard from "../Components/DinnerCard";
 
 const Home = () => {
+  const { meals, spMeals } = useLoaderData();
 
-const meals = useLoaderData();
+  // code for tab
 
-// code for tab
+  const [all, setAll] = useState(true);
+  const [breakfast, setBreakfast] = useState(false);
+  const [lunch, setLunch] = useState(false);
+  const [dinner, setDinner] = useState(false);
 
-const[all,setAll] = useState(true);
-const [breakfast,setBreakfast] = useState(false);
-const[lunch,setLunch] = useState(false);
-const[dinner,setDinner] = useState(false);
-
-
-useEffect(() => {
+  useEffect(() => {
     if (all) {
       setBreakfast(false);
       setLunch(false);
@@ -26,7 +24,7 @@ useEffect(() => {
     }
   }, [all]);
 
-useEffect(() => {
+  useEffect(() => {
     if (breakfast) {
       setAll(false);
       setLunch(false);
@@ -50,13 +48,8 @@ useEffect(() => {
     }
   }, [dinner]);
 
+  console.log(meals);
 
-
-
-console.log(meals);
-
-
-  
   return (
     <div>
       {/* carousel part */}
@@ -188,7 +181,8 @@ console.log(meals);
                   dining experience.
                 </p>
                 <p className="text-white mt-2 lg:text-[16px] text-[14px] ">
-                  Rate your meals, write honest reviews, <br /> and help shape a better <br />
+                  Rate your meals, write honest reviews, <br /> and help shape a
+                  better <br />
                   dining experience for everyone in the hostel.
                 </p>
                 <div className="flex mt-4">
@@ -214,54 +208,142 @@ console.log(meals);
           </div>
         </div>
       </div>
-     
-     {/* tab system part */}
 
-     <div className="mt-10 ">
-      <div className="bg-[#fdddbd] h-[60px] w-full flex pt-3">
-        <div onClick={()=>setAll(true)} className={`w-[25%] rounded-tl-4xl rounded-tr-4xl  cursor-pointer ${all ? 'bg-white ': '' }`}>
-          <p className="sm:text-xl text-[13px] text-center mt-3 font-bold text-[#000000a8]">All Meals</p>
+      {/* tab system part */}
+
+      <div className="mt-10 ">
+        <div className="bg-[#fdddbd] h-[60px] w-full flex pt-3">
+          <div
+            onClick={() => setAll(true)}
+            className={`w-[25%] rounded-tl-4xl rounded-tr-4xl  cursor-pointer ${
+              all ? "bg-white " : ""
+            }`}
+          >
+            <p className="sm:text-xl text-[13px] text-center mt-3 font-bold text-[#000000a8]">
+              All Meals
+            </p>
+          </div>
+          <p className="self-center text-4xl text-[#feb968]">|</p>
+          <div
+            onClick={() => setBreakfast(true)}
+            className={`w-[25%] rounded-tl-4xl rounded-tr-4xl  cursor-pointer ${
+              breakfast ? "bg-white " : ""
+            }`}
+          >
+            <p className="sm:text-xl text-[13px] text-center mt-3 font-bold text-[#000000a8]">
+              Breakfast
+            </p>
+          </div>
+          <p className="self-center text-4xl text-[#feb968]">|</p>
+          <div
+            onClick={() => setLunch(true)}
+            className={`w-[25%] rounded-tl-4xl rounded-tr-4xl  cursor-pointer ${
+              lunch ? "bg-white " : ""
+            }`}
+          >
+            <p className="sm:text-xl text-[13px] text-center mt-3 font-bold text-[#000000a8]">
+              Lunch
+            </p>
+          </div>
+          <p className="self-center text-4xl text-[#feb968]">|</p>
+          <div
+            onClick={() => setDinner(true)}
+            className={`w-[25%] rounded-tl-4xl rounded-tr-4xl  cursor-pointer ${
+              dinner ? "bg-white " : ""
+            }`}
+          >
+            <p className="sm:text-xl text-[13px] text-center mt-3 font-bold text-[#000000a8]">
+              Dinner
+            </p>
+          </div>
         </div>
-        <p className="self-center text-4xl text-[#feb968]">|</p>
-        <div onClick={()=>setBreakfast(true)} className={`w-[25%] rounded-tl-4xl rounded-tr-4xl  cursor-pointer ${breakfast ? 'bg-white ': '' }`}>
-          <p className="sm:text-xl text-[13px] text-center mt-3 font-bold text-[#000000a8]">Breakfast</p>
+      </div>
+
+      {/* main tab box */}
+
+      <div>
+        <div className={`bg-white pt-14 pb-16 ${all ? "" : "hidden"}`}>
+          {all ? <AllCard meals={meals}></AllCard> : null}
         </div>
-        <p className="self-center text-4xl text-[#feb968]">|</p>
-        <div onClick={()=>setLunch(true)} className={`w-[25%] rounded-tl-4xl rounded-tr-4xl  cursor-pointer ${lunch ? 'bg-white ': '' }`}>
-          <p className="sm:text-xl text-[13px] text-center mt-3 font-bold text-[#000000a8]">Lunch</p>
+
+        <div className={`bg-white pt-14 pb-16 ${breakfast ? "" : "hidden"}`}>
+          {breakfast ? <BreakFastCart meals={meals}></BreakFastCart> : null}
         </div>
-        <p className="self-center text-4xl text-[#feb968]">|</p>
-        <div onClick={()=>setDinner(true)} className={`w-[25%] rounded-tl-4xl rounded-tr-4xl  cursor-pointer ${dinner ? 'bg-white ': '' }`}>
-          <p className="sm:text-xl text-[13px] text-center mt-3 font-bold text-[#000000a8]">Dinner</p>
+
+        <div className={`bg-white pt-14 pb-16 ${lunch ? "" : "hidden"}`}>
+          {lunch ? <LunchCard meals={meals}></LunchCard> : null}
         </div>
-     </div>
-     </div>
 
-     {/* main tab box */}
-
-     
-      <div className={`bg-white pt-14 pb-14 ${all ? '' : 'hidden'}`}>
-        { all ? <AllCard meals={meals}></AllCard> : null }
-      </div>
-     
-      <div className={`bg-white pt-14 pb-14 ${breakfast ? '' : 'hidden'}`}>
-        {breakfast ? <BreakFastCart meals={meals}></BreakFastCart> : null}
+        <div className={`bg-white pt-14 pb-16 ${dinner ? "" : "hidden"}`}>
+          {dinner ? <DinnerCard meals={meals}></DinnerCard> : null}
+        </div>
       </div>
 
-      <div className={`bg-white pt-14 pb-14 ${lunch ? '' : 'hidden'}`}>
-        {lunch ? <LunchCard meals={meals}></LunchCard> : null}
+      {/* extra section */}
+
+      <div className=" pt-12 pb-12 px-3.5 sm:px-8 md:px-11 lg:px-14">
+        <p className="text-3xl font-bold">Our Special Meals</p>
+        <div className="grid md:grid-cols-3 sm:grid-cols-2 gap-5 pt-10">
+          {spMeals.map((meal) => (
+            <MealCard meal={meal}></MealCard>
+          ))}
+        </div>
       </div>
 
-      <div className={`bg-white pt-14 pb-14 ${dinner ? '' : 'hidden'}`}>
-        {dinner ? <DinnerCard meals={meals}></DinnerCard> : null}
+      {/* membership section */}
+
+      <div className="pt-14 pb-14 px-3.5 sm:px-8 md:px-11 lg:px-14">
+        <p className="text-3xl font-bold px-6">Our Memberships</p>
+        <div className="grid md:grid-cols-3 sm:grid-cols-2 gap-6 p-6">
+          {/* Silver Package */}
+          <div
+            // onClick={() => navigate("/checkout/silver")}
+            className="cursor-pointer bg-gray-100 border border-gray-300 rounded-xl p-6 shadow hover:shadow-lg transition"
+          >
+            <h3 className="text-xl font-semibold text-gray-700 mb-2">
+              Silver Package
+            </h3>
+            <p className="text-sm text-gray-600 mb-4">
+              Basic features for casual users.
+            </p>
+            <span className="text-lg font-bold text-gray-800">
+              $9.99 / month
+            </span>
+          </div>
+
+          {/* Gold Package */}
+          <div
+            // onClick={() => navigate("/checkout/gold")}
+            className="cursor-pointer bg-yellow-100 border border-yellow-300 rounded-xl p-6 shadow hover:shadow-lg transition"
+          >
+            <h3 className="text-xl font-semibold text-yellow-700 mb-2">
+              Gold Package
+            </h3>
+            <p className="text-sm text-yellow-600 mb-4">
+              Enhanced features for active users.
+            </p>
+            <span className="text-lg font-bold text-yellow-800">
+              $19.99 / month
+            </span>
+          </div>
+
+          {/* Platinum Package */}
+          <div
+            // onClick={() => navigate("/checkout/platinum")}
+            className="cursor-pointer bg-blue-100 border border-blue-300 rounded-xl p-6 shadow hover:shadow-lg transition"
+          >
+            <h3 className="text-xl font-semibold text-blue-700 mb-2">
+              Platinum Package
+            </h3>
+            <p className="text-sm text-blue-600 mb-4">
+              All features unlocked for power users.
+            </p>
+            <span className="text-lg font-bold text-blue-800">
+              $29.99 / month
+            </span>
+          </div>
+        </div>
       </div>
-
-
-
-
-     
-
-
     </div>
   );
 };
