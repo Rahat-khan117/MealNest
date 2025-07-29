@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useLoaderData, useParams } from "react-router";
 import Swal from "sweetalert2";
+import ReviewBox from "../Components/ReviewBox";
 
 const MealDetails = () => {
   const meals = useLoaderData();
@@ -8,17 +9,6 @@ const MealDetails = () => {
   const { id } = useParams();
   const machDetails = meals.find((meal) => meal._id === id);
   console.log(machDetails);
-
-  const handleSuccess = () => {
-    setTimeout(() => {
-      Swal.fire({
-        title: "success!",
-        text: "You have sent a meal request successfully",
-        icon: "success",
-        confirmButtonText: "OK",
-      });
-    }, 1000);
-  };
 
   // handle like
 
@@ -74,6 +64,42 @@ const MealDetails = () => {
         console.error("Failed to update request:", err);
         setRequestCount(requestCount);
         setHasRequested(false);
+      });
+  };
+
+  //   for review Upload
+  const [reviews, setReviews] = useState([]);
+
+  useEffect(() => {
+    fetch(`http://localhost:3000/reviews`)
+      .then((res) => res.json())
+      .then((data) => {
+        const findReview = data.filter((review) => review.food_id === id);
+        setReviews(findReview);
+      })
+      .catch((err) => console.error("Failed to load reviews:", err));
+  }, [id]);
+  console.log(reviews);
+
+  const onSubmitReview = (reviewData) => {
+    fetch("http://localhost:3000/reviews", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(reviewData),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.insertedId) {
+          Swal.fire({
+            title: "Success!",
+            text: "You have posted new Review successfully.",
+            icon: "success",
+            confirmButtonText: "OK",
+          });
+        }
+        setReviews((prev) => [...prev, reviewData]);
       });
   };
 
@@ -146,6 +172,41 @@ const MealDetails = () => {
           </div>
         </div>
       </div>
+
+      {/* for review */}
+      {/* Review Submission Box */}
+      <div className="mt-10">
+        <ReviewBox
+          id={id}
+          onSubmitReview={onSubmitReview}
+          machDetails={machDetails}
+        />
+      </div>
+
+      {/* Display Posted Reviews */}
+      {reviews.length > 0 ? (
+        <div className="mt-10 bg-white p-6 rounded-xl shadow-md">
+          <h3 className="text-2xl font-bold mb-4">All Reviews ({reviews.length})</h3>
+          <div className="space-y-4">
+            {reviews.map((review, index) => (
+              <div>
+                <div className="flex gap-2">
+                    <img className="h-[40px] w-[40px] rounded-full mb-4" src={review.user_photo}/>
+                    <p className="text-xl font-bold">{review.user_name}</p>
+                </div>
+                <div key={index} className="border p-4 rounded-md">
+                  <p className="font-semibold text-yellow-600 mb-1">
+                    Rating: {review.rating} ★
+                  </p>
+                  <p className="text-gray-800">{review.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <p className="mt-5 text-center text-gray-500">No reviews yet.</p>
+      )}
     </div>
   );
 };

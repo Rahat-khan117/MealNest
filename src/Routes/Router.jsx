@@ -40,6 +40,7 @@ export const router = createBrowserRouter([
       {
         path: "/meals",
         element: <Meals></Meals>,
+        loader: () => fetch("http://localhost:3000/meals")
       },
       {
         path: "/upMeals",
