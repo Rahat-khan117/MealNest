@@ -5,6 +5,8 @@ import AddMeal from "../Components/AddMeal";
 import MealsTable from "../Components/MealsTable";
 import { useLoaderData } from "react-router";
 import AllReviewsTable from "../Components/AllReviewsTable";
+import RequestedMeals from "../Components/RequestedMeals";
+import UpcomingMealsTable from "../Components/UpcomingMealsTable";
 
 const Dashboard = () => {
     const {meals,reviews} = useLoaderData();
@@ -234,9 +236,18 @@ const Dashboard = () => {
        <AllReviewsTable reviews={reviews} admin={admin}></AllReviewsTable>
      </div>
 
+     {/* {Request meals} */}
 
+     <div>
+      <RequestedMeals meals={meals}></RequestedMeals>
+     </div>
+     
+     {/* Upcoming meal */}
 
-
+     <div>
+      <UpcomingMealsTable></UpcomingMealsTable>
+     </div>
+ 
     </div>
   );
 };

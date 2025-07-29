@@ -14,6 +14,7 @@ const AddMeal = () => {
         newMeal.ratings = 0 ;
         newMeal.likes = 0 ;
         newMeal.reviews = 0 ;
+        newMeal.rquest = "0" ;
         console.log(newMeal);
 
         if(!newMeal.description) {

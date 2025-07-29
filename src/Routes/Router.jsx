@@ -7,6 +7,7 @@ import Meals from "../Pages/Meals";
 import UpMeals from "../Pages/UpMeals";
 import Dashboard from "../Pages/Dashboard";
 import MealDetails from "../Pages/MealDetails";
+import AddUp from "../Pages/AddUp";
 
 export const router = createBrowserRouter([
   {
@@ -67,6 +68,10 @@ export const router = createBrowserRouter([
         element:<MealDetails></MealDetails>,
         loader: () => fetch("http://localhost:3000/meals")
 
+      },
+      {
+        path:"/addUp",
+        element:<AddUp></AddUp>
       }
     ],
   },
