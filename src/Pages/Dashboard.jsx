@@ -231,7 +231,7 @@ const Dashboard = () => {
      {/* All reviews table */}
 
      <div>
-       <AllReviewsTable reviews={reviews} meals={meals}></AllReviewsTable>
+       <AllReviewsTable reviews={reviews} admin={admin}></AllReviewsTable>
      </div>
 
 
