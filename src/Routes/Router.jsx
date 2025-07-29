@@ -49,7 +49,18 @@ export const router = createBrowserRouter([
       {
         path: "/dashboard/:email",
         element: <Dashboard></Dashboard>,
-        loader: () => fetch("http://localhost:3000/meals"),
+        
+        loader: async () => {
+          const [mealsRes, revRes] = await Promise.all([
+            fetch("http://localhost:3000/meals"),
+            fetch("http://localhost:3000/reviews"),
+          ]);
+
+          const meals = await mealsRes.json();
+          const reviews = await revRes.json();
+
+          return { meals, reviews };
+        },
       },
       {
         path:"/mealDetails/:id",

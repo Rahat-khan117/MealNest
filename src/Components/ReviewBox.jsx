@@ -36,6 +36,8 @@ const ReviewBox = ({onSubmitReview ,id,machDetails}) => {
       food_id: id,
       user_name: userN.displayName,
       user_photo:userN.photoURL,
+      food_title:machDetails.meal_title,
+      likes:machDetails.likes,
     };
     console.log(reviewData);
 

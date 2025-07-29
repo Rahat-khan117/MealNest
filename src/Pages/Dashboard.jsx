@@ -4,9 +4,10 @@ import Swal from "sweetalert2";
 import AddMeal from "../Components/AddMeal";
 import MealsTable from "../Components/MealsTable";
 import { useLoaderData } from "react-router";
+import AllReviewsTable from "../Components/AllReviewsTable";
 
 const Dashboard = () => {
-    const meals = useLoaderData();
+    const {meals,reviews} = useLoaderData();
   const [users, setUsers] = useState([]);
   const [filteredUsers, setFilteredUsers] = useState([]);
   const [query, setQuery] = useState("");
@@ -226,6 +227,15 @@ const Dashboard = () => {
         <p className="text-3xl font-bold">All Meals</p>
         <MealsTable meals={meals}></MealsTable>
       </div>
+
+     {/* All reviews table */}
+
+     <div>
+       <AllReviewsTable reviews={reviews} meals={meals}></AllReviewsTable>
+     </div>
+
+
+
 
     </div>
   );
