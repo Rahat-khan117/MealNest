@@ -41,4 +41,4 @@ const UpMeals = () => {
   );
 };
 
-export default UpMeals
+export default UpMeals;
