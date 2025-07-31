@@ -16,7 +16,7 @@ const AllReviewsTable = ({reviews,admin}) => {
     }).then((result) => {
       if (result.isConfirmed) {
         // start deleting group
-        fetch(`http://localhost:3000/reviews/${id}`, {
+        fetch(`https://server-side-12-zq63.onrender.com/reviews/${id}`, {
           method: "DELETE",
         })
           .then((res) => res.json())

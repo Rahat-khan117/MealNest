@@ -10,7 +10,7 @@ const UpcomingMealsTable = () => {
 
 
   useEffect(() => {
-      fetch("http://localhost:3000/upMeals")
+      fetch("https://server-side-12-zq63.onrender.com/upMeals")
         .then((res) => res.json())
         .then((data) => {
           setMeals(data);
@@ -23,7 +23,7 @@ const UpcomingMealsTable = () => {
       const newMeal = meals.find(meal =>meal._id === id);
       console.log(newMeal);
 
-        fetch('http://localhost:3000/meals',{
+        fetch('https://server-side-12-zq63.onrender.com/meals',{
                     method:'POST',
                     headers:{
                         'content-type':'application/json'
@@ -44,7 +44,7 @@ const UpcomingMealsTable = () => {
                 });
 
 
-          fetch(`http://localhost:3000/upMeals/${id}`, {
+          fetch(`https://server-side-12-zq63.onrender.com/upMeals/${id}`, {
                     method: "DELETE",
                   })
                     .then((res) => res.json())
@@ -73,8 +73,8 @@ const UpcomingMealsTable = () => {
           <thead className="bg-gray-100 text-left">
             <tr>
               <th className="px-6 py-3">Title</th>
-              <th className="px-6 py-3">Category</th>
-              <th className="px-6 py-3">Price</th>
+              <th className="px-6 py-3 hidden sm:table-cell">Category</th>
+              <th className="px-6 py-3 hidden sm:table-cell">Price</th>
               <th className="px-6 py-3">Action</th>
             </tr>
           </thead>
@@ -83,8 +83,8 @@ const UpcomingMealsTable = () => {
               meals.map(meal => (
                 <tr key={meal._id} className="border-t">
                   <td className="px-6 py-4">{meal.meal_title}</td>
-                  <td className="px-6 py-4">{meal.meal_category}</td>
-                  <td className="px-6 py-4">{meal.price}</td>
+                  <td className="px-6 py-4 hidden sm:table-cell">{meal.meal_category}</td>
+                  <td className="px-6 py-4 hidden sm:table-cell">{meal.price}</td>
                   <td className="px-6 py-4">
                     <button
                       onClick={() => handlePublish(meal._id)}

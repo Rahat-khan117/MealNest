@@ -15,7 +15,7 @@ const Dashboard = () => {
   const [query, setQuery] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:3000/users")
+    fetch("https://server-side-12-zq63.onrender.com/users")
       .then((res) => res.json())
       .then((data) => {
         setUsers(data);
@@ -32,7 +32,7 @@ const Dashboard = () => {
 
   const handleSearch = (e) => {
     e.preventDefault();
-    fetch(`http://localhost:3000/users/search?q=${encodeURIComponent(query)}`)
+    fetch(`https://server-side-12-zq63.onrender.com/users/search?q=${encodeURIComponent(query)}`)
       .then((res) => res.json())
       .then((data) => setFilteredUsers(data));
   };
@@ -51,9 +51,9 @@ const Dashboard = () => {
       confirmButtonText: "Yes, make admin!",
     }).then((result) => {
       if (result.isConfirmed) {
-        // start deleting group
+        
 
-        fetch(`http://localhost:3000/users/${machUser.email}`, {
+        fetch(`https://server-side-12-zq63.onrender.com/users/${machUser.email}`, {
           method: "PUT",
           headers: {
             "content-type": "application/json",
@@ -238,13 +238,13 @@ const Dashboard = () => {
 
      {/* {Request meals} */}
 
-     <div>
+     <div className={`${admin ? '' : 'hidden'}`}>
       <RequestedMeals meals={meals}></RequestedMeals>
      </div>
      
      {/* Upcoming meal */}
 
-     <div>
+     <div className={`${admin ? '' : 'hidden'}`}>
       <UpcomingMealsTable></UpcomingMealsTable>
      </div>
  

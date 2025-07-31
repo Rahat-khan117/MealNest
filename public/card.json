@@ -1,0 +1,14 @@
+[
+    {
+        "badge":"silver",
+        "price":9
+    },
+    {
+        "badge":"gold",
+        "price":19
+    },
+    {
+        "badge":"platinum",
+        "price":29
+    }
+]

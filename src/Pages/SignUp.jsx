@@ -47,7 +47,7 @@ const SignUp = () => {
 
         // posting to the server
 
-        fetch('http://localhost:3000/users',{
+        fetch('https://server-side-12-zq63.onrender.com/users',{
             method:'POST',
             headers:{
                 'content-type':'application/json'

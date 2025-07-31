@@ -5,7 +5,7 @@ const RequestedMeals = ({ meals }) => {
   const requestedMeals = allMeals.filter((meal) => meal.rquest === "01");
 
   const handleServe = (id) => {
-    fetch(`http://localhost:3000/meals/${id}`, {
+    fetch(`https://server-side-12-zq63.onrender.com/meals/${id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -36,9 +36,9 @@ const RequestedMeals = ({ meals }) => {
           <thead className="bg-gray-100 text-left">
             <tr>
               <th className="px-6 py-3">Title</th>
-              <th className="px-6 py-3">User Name</th>
-              <th className="px-6 py-3">Email</th>
-              <th className="px-6 py-3">Status</th>
+              <th className="px-6 py-3 hidden sm:table-cell">User Name</th>
+              <th className="px-6 py-3 hidden sm:table-cell">Email</th>
+              <th className="px-6 py-3 hidden sm:table-cell">Status</th>
               <th className="px-6 py-3">Action</th>
             </tr>
           </thead>
@@ -47,9 +47,9 @@ const RequestedMeals = ({ meals }) => {
               requestedMeals.map((meal) => (
                 <tr key={meal._id} className="border-t">
                   <td className="px-6 py-4">{meal.meal_title}</td>
-                  <td className="px-6 py-4">{meal.user_name}</td>
-                  <td className="px-6 py-4">{meal.email_address}</td>
-                  <td className="px-6 py-4">
+                  <td className="px-6 py-4 hidden sm:table-cell">{meal.user_name}</td>
+                  <td className="px-6 py-4 hidden sm:table-cell">{meal.email_address}</td>
+                  <td className="px-6 py-4 hidden sm:table-cell">
                     {meal.rquest !== "01" ? "Delivered" : "Pending"}
                   </td>
                   <td className="px-6 py-4">

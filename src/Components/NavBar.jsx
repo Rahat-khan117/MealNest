@@ -1,8 +1,10 @@
 import React, { useContext } from "react";
-import { NavLink, useNavigate } from "react-router";
+import { NavLink, useLocation, useNavigate } from "react-router";
 import { valueContext } from "../Layout/MainLayout";
+import Swal from "sweetalert2";
 
 const NavBar = ({handleMenu,handleDash}) => {
+  const {pathname} = useLocation()
     const {userN , handleLogout} = useContext(valueContext);
   const navigate = useNavigate();
   return (
@@ -26,9 +28,23 @@ const NavBar = ({handleMenu,handleDash}) => {
           <NavLink to="/meals" className={({isActive})=>(isActive ? "cursor-pointer pb-2 text-green-500 border-b-2 border-green-500" : "cursor-pointer")}>
             <p className="text-xl font-semibold">Meals</p>
           </NavLink>
-          <NavLink to="/upMeals" className={({isActive})=>(isActive ? "cursor-pointer pb-2 text-green-500 border-b-2 border-green-500" : "cursor-pointer")}>
+          <div 
+            onClick={() => {
+                                  if (userN) {
+                                    navigate("/upMeals");
+                                  } else {
+                                    Swal.fire({
+                                      title: "warning!",
+                                      text: " For access this page you have to login first",
+                                      icon: "warning",
+                                      confirmButtonText: "OK",
+                                    });
+                                    navigate("/login");
+                                  }
+                                }}
+          className={(pathname=="/upMeals") ? "cursor-pointer pb-2 text-green-500 border-b-2 border-green-500" : "cursor-pointer"}>
             <p className="text-xl font-semibold">Upcoming Meals</p>
-          </NavLink>
+          </div>
         </div>
         <div className="flex items-center gap-4">
             <div className="hidden lg:block">

@@ -20,7 +20,7 @@ const MealDetails = () => {
     setLikes(newLikes);
 
     // Send update to backend
-    fetch(`http://localhost:3000/meals/${id}`, {
+    fetch(`https://server-side-12-zq63.onrender.com/meals/${id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -49,7 +49,7 @@ const MealDetails = () => {
     setRequestCount(requestCount + 1);
     setHasRequested(true);
 
-    fetch(`http://localhost:3000/meals/${id}`, {
+    fetch(`https://server-side-12-zq63.onrender.com/meals/${id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -71,7 +71,7 @@ const MealDetails = () => {
   const [reviews, setReviews] = useState([]);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/reviews`)
+    fetch(`https://server-side-12-zq63.onrender.com/reviews`)
       .then((res) => res.json())
       .then((data) => {
         const findReview = data.filter((review) => review.food_id === id);
@@ -82,7 +82,7 @@ const MealDetails = () => {
   console.log(reviews);
 
   const onSubmitReview = (reviewData) => {
-    fetch("http://localhost:3000/reviews", {
+    fetch("https://server-side-12-zq63.onrender.com/reviews", {
       method: "POST",
       headers: {
         "content-type": "application/json",

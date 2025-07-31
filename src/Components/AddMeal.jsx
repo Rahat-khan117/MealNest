@@ -37,7 +37,7 @@ const AddMeal = () => {
         }
 
         // send data to the server
-        fetch('http://localhost:3000/meals',{
+        fetch('https://server-side-12-zq63.onrender.com/meals',{
             method:'POST',
             headers:{
                 'content-type':'application/json'

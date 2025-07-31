@@ -11,7 +11,7 @@ const ReviewBox = ({onSubmitReview ,id,machDetails}) => {
     e.preventDefault();
     if (!reviewText || rating === 0) return;
 
-    fetch(`http://localhost:3000/meals/${id}`, {
+    fetch(`https://server-side-12-zq63.onrender.com/meals/${id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

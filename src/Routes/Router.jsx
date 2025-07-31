@@ -8,11 +8,14 @@ import UpMeals from "../Pages/UpMeals";
 import Dashboard from "../Pages/Dashboard";
 import MealDetails from "../Pages/MealDetails";
 import AddUp from "../Pages/AddUp";
+import Erorr from "../Pages/Erorr";
+import CashOut from "../Pages/CashOut";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     element: <MainLayout></MainLayout>,
+    errorElement:<Erorr></Erorr>,
     children: [
       {
         path: "/",
@@ -20,7 +23,7 @@ export const router = createBrowserRouter([
 
         loader: async () => {
           const [mealsRes, speRes] = await Promise.all([
-            fetch("http://localhost:3000/meals"),
+            fetch("https://server-side-12-zq63.onrender.com/meals"),
             fetch("../special.json"),
           ]);
 
@@ -41,12 +44,12 @@ export const router = createBrowserRouter([
       {
         path: "/meals",
         element: <Meals></Meals>,
-        loader: () => fetch("http://localhost:3000/meals")
+        loader: () => fetch("https://server-side-12-zq63.onrender.com/meals")
       },
       {
         path: "/upMeals",
         element: <UpMeals></UpMeals>,
-        loader: () => fetch('http://localhost:3000/upMeals')
+        loader: () => fetch('https://server-side-12-zq63.onrender.com/upMeals')
       },
       {
         path: "/dashboard/:email",
@@ -54,8 +57,8 @@ export const router = createBrowserRouter([
         
         loader: async () => {
           const [mealsRes, revRes] = await Promise.all([
-            fetch("http://localhost:3000/meals"),
-            fetch("http://localhost:3000/reviews"),
+            fetch("https://server-side-12-zq63.onrender.com/meals"),
+            fetch("https://server-side-12-zq63.onrender.com/reviews"),
           ]);
 
           const meals = await mealsRes.json();
@@ -67,12 +70,27 @@ export const router = createBrowserRouter([
       {
         path:"/mealDetails/:id",
         element:<MealDetails></MealDetails>,
-        loader: () => fetch("http://localhost:3000/meals")
+        loader: () => fetch("https://server-side-12-zq63.onrender.com/meals")
 
       },
       {
         path:"/addUp",
         element:<AddUp></AddUp>
+      },
+      {
+        path:"/cashOut/:badge",
+        element:<CashOut></CashOut>,
+        loader: async () => {
+          const [usersRes, badgeRes] = await Promise.all([
+            fetch("https://server-side-12-zq63.onrender.com/users"),
+            fetch("../card.json"),
+          ]);
+
+          const users = await usersRes.json();
+          const cards = await badgeRes.json();
+
+          return { users, cards };
+        }
       }
     ],
   },

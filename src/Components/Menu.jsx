@@ -9,7 +9,7 @@ const Menu = () => {
     const {pathname} = useLocation()
   const navigate = useNavigate()
     return (
-        <div className="h-[380px] w-[210px] bg-green-400 z-50 flex flex-col gap-9 pl-5 pt-5">
+        <div className="h-[435px] w-[210px] bg-green-400 z-50 flex flex-col gap-9 pl-5 pt-5">
       <NavLink
         to="/"
         className={({ isActive }) =>
@@ -45,8 +45,26 @@ const Menu = () => {
         Meals
       </div>
       <div 
-        onClick={()=>navigate('/upMeals')}
-        className={(pathname=="upMeals")? "cursor-pointer text-2xl text-white font-bold" : "cursor-pointer text-2xl  font-bold" }
+        onClick={()=> navigate(`/dashboard/${userN ? userN.email : null}`)}
+        className={(pathname==`/dashboard/${userN ? userN.email : null}`)? "cursor-pointer text-2xl text-white font-bold" : "cursor-pointer text-2xl  font-bold" }
+      >
+        Dashboard
+      </div>
+      <div 
+        onClick={() => {
+                      if (userN) {
+                        navigate("/upMeals");
+                      } else {
+                        Swal.fire({
+                          title: "warning!",
+                          text: " For access this page you have to login first",
+                          icon: "warning",
+                          confirmButtonText: "OK",
+                        });
+                        navigate("/login");
+                      }
+                    }}
+        className={(pathname=="/upMeals")? "cursor-pointer text-2xl text-white font-bold" : "cursor-pointer text-2xl  font-bold" }
       >
         Upcoming Meals
       </div>

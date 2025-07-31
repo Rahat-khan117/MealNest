@@ -39,7 +39,7 @@ const {userN} = useContext(valueContext);
         }
 
         // send data to the server
-        fetch('http://localhost:3000/upMeals',{
+        fetch('https://server-side-12-zq63.onrender.com/upMeals',{
             method:'POST',
             headers:{
                 'content-type':'application/json'

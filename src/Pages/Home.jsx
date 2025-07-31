@@ -1,12 +1,17 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import MealCard from "../Components/MealCard";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useNavigate } from "react-router";
 import AllCard from "../Components/AllCard";
 import BreakFastCart from "../Components/BreakFastCart";
 import LunchCard from "../Components/LunchCard";
 import DinnerCard from "../Components/DinnerCard";
+import { valueContext } from "../Layout/MainLayout";
+import Swal from "sweetalert2";
 
 const Home = () => {
+  const { userN } = useContext(valueContext);
+  console.log("hello");
+  const navigate = useNavigate();
   const { meals, spMeals } = useLoaderData();
 
   // code for tab
@@ -72,11 +77,11 @@ const Home = () => {
                   smarter, and more enjoyable.
                 </p>
                 <div className="flex mt-4">
-                  <button className="text-white border-2 border-whit w-[140px] h-[45px] rounded-tl-2xl rounded-bl-2xl text-xl cursor-pointer hover:bg-white hover:text-black">
+                  <button onClick={()=>navigate('/meals')} className="text-white border-2 border-whit w-[140px] h-[45px] rounded-tl-2xl rounded-bl-2xl text-xl cursor-pointer hover:bg-white hover:text-black">
                     <i className="fa-brands fa-wpexplorer"></i>
                     <span className="ml-1">Explore</span>
                   </button>
-                  <button className="text-white border-2 border-white w-[140px] h-[45px] rounded-tr-2xl rounded-br-2xl text-xl cursor-pointer hover:bg-white hover:text-black">
+                  <button onClick={()=>navigate('/meals')} className="text-white border-2 border-white w-[140px] h-[45px] rounded-tr-2xl rounded-br-2xl text-xl cursor-pointer hover:bg-white hover:text-black">
                     <i className="fa-brands fa-readme"></i>
                     <span className="ml-1">Read</span>
                   </button>
@@ -109,11 +114,11 @@ const Home = () => {
                   right at your fingertips.
                 </p>
                 <div className="flex mt-4">
-                  <button className="text-white border-2 border-whit w-[140px] h-[45px] rounded-tl-2xl rounded-bl-2xl text-xl cursor-pointer hover:bg-white hover:text-black">
+                  <button onClick={()=>navigate('/meals')} className="text-white border-2 border-whit w-[140px] h-[45px] rounded-tl-2xl rounded-bl-2xl text-xl cursor-pointer hover:bg-white hover:text-black">
                     <i className="fa-brands fa-wpexplorer"></i>
                     <span className="ml-1">Explore</span>
                   </button>
-                  <button className="text-white border-2 border-white w-[140px] h-[45px] rounded-tr-2xl rounded-br-2xl text-xl cursor-pointer hover:bg-white hover:text-black">
+                  <button onClick={()=>navigate('/meals')} className="text-white border-2 border-white w-[140px] h-[45px] rounded-tr-2xl rounded-br-2xl text-xl cursor-pointer hover:bg-white hover:text-black">
                     <i className="fa-brands fa-readme"></i>
                     <span className="ml-1">Read</span>
                   </button>
@@ -148,11 +153,11 @@ const Home = () => {
                   running smoothly.
                 </p>
                 <div className="flex mt-4">
-                  <button className="text-white border-1 border-whit w-[140px] h-[45px] rounded-tl-2xl rounded-bl-2xl text-xl cursor-pointer hover:bg-white hover:text-black">
+                  <button onClick={()=>navigate('/meals')} className="text-white border-1 border-whit w-[140px] h-[45px] rounded-tl-2xl rounded-bl-2xl text-xl cursor-pointer hover:bg-white hover:text-black">
                     <i className="fa-brands fa-wpexplorer"></i>
                     <span className="ml-1">Explore</span>
                   </button>
-                  <button className="text-white border-1 border-white w-[140px] h-[45px] rounded-tr-2xl rounded-br-2xl text-xl cursor-pointer hover:bg-white hover:text-black">
+                  <button onClick={()=>navigate('/meals')} className="text-white border-1 border-white w-[140px] h-[45px] rounded-tr-2xl rounded-br-2xl text-xl cursor-pointer hover:bg-white hover:text-black">
                     <i className="fa-brands fa-readme"></i>
                     <span className="ml-1">Read</span>
                   </button>
@@ -186,11 +191,11 @@ const Home = () => {
                   dining experience for everyone in the hostel.
                 </p>
                 <div className="flex mt-4">
-                  <button className="text-white border-1 border-whit w-[140px] h-[45px] rounded-tl-2xl rounded-bl-2xl text-xl cursor-pointer hover:bg-white hover:text-black">
+                  <button onClick={()=>navigate('/meals')} className="text-white border-1 border-whit w-[140px] h-[45px] rounded-tl-2xl rounded-bl-2xl text-xl cursor-pointer hover:bg-white hover:text-black">
                     <i className="fa-brands fa-wpexplorer"></i>
                     <span className="ml-1">Explore</span>
                   </button>
-                  <button className="text-white border-1 border-white w-[140px] h-[45px] rounded-tr-2xl rounded-br-2xl text-xl cursor-pointer hover:bg-white hover:text-black">
+                  <button onClick={()=>navigate('/meals')} className="text-white border-1 border-white w-[140px] h-[45px] rounded-tr-2xl rounded-br-2xl text-xl cursor-pointer hover:bg-white hover:text-black">
                     <i className="fa-brands fa-readme"></i>
                     <span className="ml-1">Read</span>
                   </button>
@@ -297,7 +302,19 @@ const Home = () => {
         <div className="grid md:grid-cols-3 sm:grid-cols-2 gap-6 p-6">
           {/* Silver Package */}
           <div
-            // onClick={() => navigate("/checkout/silver")}
+            onClick={() => {
+              if (userN ) {
+                navigate("/cashOut/silver");
+              } else {
+                Swal.fire({
+                  title: "warning!",
+                  text: " For access this page you have to login first",
+                  icon: "warning",
+                  confirmButtonText: "OK",
+                });
+                navigate("/login");
+              }
+            }}
             className="cursor-pointer bg-gray-100 border border-gray-300 rounded-xl p-6 shadow hover:shadow-lg transition"
           >
             <h3 className="text-xl font-semibold text-gray-700 mb-2">
@@ -313,7 +330,19 @@ const Home = () => {
 
           {/* Gold Package */}
           <div
-            // onClick={() => navigate("/checkout/gold")}
+            onClick={() => {
+              if (userN) {
+                navigate("/cashOut/gold");
+              } else {
+                Swal.fire({
+                  title: "warning!",
+                  text: " For access this page you have to login first",
+                  icon: "warning",
+                  confirmButtonText: "OK",
+                });
+                navigate("/login");
+              }
+            }}
             className="cursor-pointer bg-yellow-100 border border-yellow-300 rounded-xl p-6 shadow hover:shadow-lg transition"
           >
             <h3 className="text-xl font-semibold text-yellow-700 mb-2">
@@ -329,7 +358,19 @@ const Home = () => {
 
           {/* Platinum Package */}
           <div
-            // onClick={() => navigate("/checkout/platinum")}
+            onClick={() => {
+              if (userN) {
+                navigate("/cashOut/platinum");
+              } else {
+                Swal.fire({
+                  title: "warning!",
+                  text: " For access this page you have to login first",
+                  icon: "warning",
+                  confirmButtonText: "OK",
+                });
+                navigate("/login");
+              }
+            }}
             className="cursor-pointer bg-blue-100 border border-blue-300 rounded-xl p-6 shadow hover:shadow-lg transition"
           >
             <h3 className="text-xl font-semibold text-blue-700 mb-2">
